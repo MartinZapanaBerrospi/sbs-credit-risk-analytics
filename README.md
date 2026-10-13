@@ -12,6 +12,8 @@ de 2015 y julio de 2026, hecho de punta a punta con **datos públicos reales** d
 Superintendencia de Banca, Seguros y AFP (SBS) y del Banco Central de Reserva del Perú (BCRP):
 desde la descarga de 687 archivos oficiales hasta un tablero en Power BI.
 
+**[Ver el tablero en Power BI →](https://app.powerbi.com/view?r=eyJrIjoiNjE1OTUzYjgtYjg0ZS00MTg2LWFkMzMtZTFlZGVlNjAyODI0IiwidCI6IjFlYmE0NDNmLTIzZTUtNDUzNC05MGQxLTA5NzZhYWJlODZhYyIsImMiOjR9&pageName=p1_sistema)**
+
 ![Página 1 del tablero: morosidad y cartera de alto riesgo de la banca múltiple, 2015–2026](docs/img/01_sistema.png)
 
 ## La pregunta
@@ -43,8 +45,10 @@ tradicional?
 
 ## El tablero
 
-El informe no está publicado en la web de Power BI: se guarda como proyecto PBIP, con el modelo
-y el informe en texto. Para abrirlo, ver [powerbi/README.md](powerbi/README.md).
+**[Ver el tablero publicado en Power BI](https://app.powerbi.com/view?r=eyJrIjoiNjE1OTUzYjgtYjg0ZS00MTg2LWFkMzMtZTFlZGVlNjAyODI0IiwidCI6IjFlYmE0NDNmLTIzZTUtNDUzNC05MGQxLTA5NzZhYWJlODZhYyIsImMiOjR9&pageName=p1_sistema)**: se navega en el navegador, sin instalar nada.
+
+Además se guarda como proyecto PBIP, con el modelo y el informe en texto. Para abrirlo en Power BI
+Desktop, ver [powerbi/README.md](powerbi/README.md).
 
 | | |
 |---|---|
