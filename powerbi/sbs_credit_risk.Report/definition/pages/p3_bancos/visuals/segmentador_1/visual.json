@@ -3,11 +3,11 @@
   "name": "segmentador_1",
   "position": {
     "x": 256,
-    "y": 84,
-    "z": 1300,
-    "height": 60,
+    "y": 62,
+    "z": 4000,
+    "height": 56,
     "width": 220,
-    "tabOrder": 1300
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "slicer",
@@ -32,6 +32,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_tipo_credito"
+                  }
+                },
+                "Property": "orden"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     },
     "objects": {
@@ -82,13 +99,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Tipo de crédito'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             }

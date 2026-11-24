@@ -50,13 +50,17 @@ tradicional?
 Además se guarda como proyecto PBIP, con el modelo y el informe en texto. Para abrirlo en Power BI
 Desktop, ver [powerbi/README.md](powerbi/README.md).
 
+El tablero está pensado para presentarse en voz alta: cada página tiene por título su conclusión,
+las etapas y los cambios de norma van marcados dentro de los gráficos, y el detalle técnico queda en
+tooltips y páginas ocultas.
+
 | | |
 |---|---|
-| ![Tipos de crédito](docs/img/02_tipos_credito.png) **2. Tipos de crédito.** Morosidad por segmento, composición de la cartera y detalle al último mes. | ![Bancos](docs/img/03_bancos.png) **3. Bancos.** Participación frente a morosidad, y brecha y aporte de cada banco a los atrasados del sistema, con filtros de mes y tipo. |
-| ![Mora oculta](docs/img/04_mora_oculta.png) **4. Mora oculta.** Morosidad tradicional y ajustada por castigos, y flujo mensual de castigos. | ![Contexto macro](docs/img/05_contexto_macro.png) **5. Contexto macro.** Variación de la morosidad frente a la tasa de referencia y la inflación. |
+| ![Tipos de crédito](docs/img/02_tipos_credito.png) **2. Tipos de crédito.** Consumo frente a los demás tipos, con el marcador de la reclasificación de octubre de 2024, y el aporte de cada tipo a la subida y a la bajada de la morosidad. | ![Bancos](docs/img/03_bancos.png) **3. Bancos.** Peso frente a morosidad, con Scotiabank resaltado, y los seis mayores bancos más «Otros»; clic derecho → *Obtener detalles* abre el [detalle por banco](docs/img/07_detalle_bancos.png). |
+| ![Mora oculta](docs/img/04_mora_oculta.png) **4. Mora oculta.** Morosidad publicada más la que los castigos sacan del indicador: la suma es la morosidad real. | ![Contexto macro](docs/img/05_contexto_macro.png) **Contexto macro (página oculta).** Variación de la morosidad frente a la tasa de referencia y la inflación; las correlaciones aparecen al pasar el cursor. |
 
-La página [6. Notas](docs/img/06_notas.png) reúne definiciones, fuentes, rupturas de serie y
-validaciones.
+El botón *ⓘ Sobre los datos* lleva a una [página oculta](docs/img/06_notas.png) con la fuente, la fecha
+de corte y tres advertencias. Las validaciones están abajo, en *Lo que valida el resultado*.
 
 ## Cómo se construyó
 
@@ -68,9 +72,9 @@ Cada fase tiene su documento, con lo que se hizo, lo que se encontró y lo que s
 | 1. Adquisición | Descarga idempotente de 5 cuadros SBS × 139 meses y 4 series del BCRP, con manifiesto y hash SHA-256 | [01_adquisicion.md](docs/01_adquisicion.md) |
 | 2. Calidad | 10 problemas de estructura, 22 bancos detrás de 32 nombres, 5 inconsistencias entre cuadros y 7 validaciones automáticas | [02_calidad.md](docs/02_calidad.md) |
 | 3. Transformación | raw → staging → modelo en estrella, con perímetro único de entidades | [03_transformacion.md](docs/03_transformacion.md) |
-| 4. Modelado | 14 relaciones y 28 medidas DAX, validadas contra Python | [04_modelado.md](docs/04_modelado.md) |
+| 4. Modelado | 14 relaciones y 58 medidas DAX (28 de análisis, validadas contra Python, y 30 de presentación) | [04_modelado.md](docs/04_modelado.md) |
 | 5. Análisis | Respuestas cuantificadas: descomposición tasa/mezcla, brechas por banco, mora ajustada y rezagos macro | [05_analisis.md](docs/05_analisis.md) |
-| 6. Tablero | 6 páginas en Power BI (PBIP) | [powerbi/](powerbi/) |
+| 6. Tablero | 4 páginas de recorrido, 3 ocultas (contexto macro, notas, detalle de bancos) y 4 tooltips, generadas con `tools/build_report.py` | [powerbi/](powerbi/) |
 | 7. Hallazgos | Conclusiones de arriba | este README |
 | 8. Automatización | 37 pruebas (parser con archivos reales y modelo curado) en GitHub Actions | [.github/workflows/ci.yml](.github/workflows/ci.yml) |
 

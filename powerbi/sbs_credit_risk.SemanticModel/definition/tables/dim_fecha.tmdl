@@ -11,8 +11,8 @@ table dim_fecha
 
 	column fecha
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isKey
+		formatString: yyyy-mm-dd
 		lineageTag: e07e723f-1aa2-5afe-9670-2c08c72d3a81
 		summarizeBy: none
 		sourceColumn: fecha
@@ -84,3 +84,4 @@ table dim_fecha
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

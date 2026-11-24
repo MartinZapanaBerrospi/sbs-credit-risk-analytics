@@ -4,8 +4,8 @@ table fact_macro
 
 	column fecha
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
 		lineageTag: bac07734-94b2-5d5f-b78f-49512cf1ee07
 		summarizeBy: none
 		sourceColumn: fecha
@@ -70,3 +70,4 @@ table fact_macro
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

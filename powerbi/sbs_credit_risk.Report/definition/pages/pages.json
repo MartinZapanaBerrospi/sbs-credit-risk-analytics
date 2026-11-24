@@ -6,7 +6,12 @@
     "p3_bancos",
     "p4_mora_oculta",
     "p5_macro",
-    "p6_notas"
+    "p6_notas",
+    "dt_bancos",
+    "tt_mes",
+    "tt_tipo",
+    "tt_castigos",
+    "tt_macro"
   ],
   "activePageName": "p1_sistema"
 }

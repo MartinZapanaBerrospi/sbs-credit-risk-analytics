@@ -4,8 +4,8 @@ table fact_morosidad_dias
 
 	column fecha
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
 		lineageTag: b3bc6da2-8f96-590a-a884-c2a124b71119
 		summarizeBy: none
 		sourceColumn: fecha
@@ -79,3 +79,4 @@ table fact_morosidad_dias
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

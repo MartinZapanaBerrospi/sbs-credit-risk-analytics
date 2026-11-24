@@ -4,8 +4,8 @@ table fact_deudores
 
 	column fecha
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
 		lineageTag: 093987c5-676d-548f-886a-6c0da1cbf658
 		summarizeBy: none
 		sourceColumn: fecha
@@ -52,3 +52,4 @@ table fact_deudores
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

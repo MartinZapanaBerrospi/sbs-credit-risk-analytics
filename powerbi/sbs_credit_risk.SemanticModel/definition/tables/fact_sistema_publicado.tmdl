@@ -4,8 +4,8 @@ table fact_sistema_publicado
 
 	column fecha
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
 		lineageTag: f04a8425-edc4-5a3f-9987-3a6edb9edbde
 		summarizeBy: none
 		sourceColumn: fecha
@@ -51,3 +51,4 @@ table fact_sistema_publicado
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

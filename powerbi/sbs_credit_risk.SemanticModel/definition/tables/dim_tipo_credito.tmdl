@@ -46,3 +46,4 @@ table dim_tipo_credito
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

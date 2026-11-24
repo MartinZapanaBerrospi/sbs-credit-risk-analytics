@@ -3,11 +3,11 @@
   "name": "segmentador_0",
   "position": {
     "x": 24,
-    "y": 84,
-    "z": 1200,
-    "height": 60,
+    "y": 62,
+    "z": 3000,
+    "height": 56,
     "width": 220,
-    "tabOrder": 1200
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "slicer",
@@ -99,13 +99,6 @@
               "expr": {
                 "Literal": {
                   "Value": "'Mes (vacío = último)'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
                 }
               }
             }

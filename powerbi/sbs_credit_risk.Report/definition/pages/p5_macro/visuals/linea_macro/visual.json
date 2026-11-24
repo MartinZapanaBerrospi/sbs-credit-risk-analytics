@@ -3,11 +3,11 @@
   "name": "linea_macro",
   "position": {
     "x": 24,
-    "y": 392,
-    "z": 1300,
-    "height": 288,
-    "width": 816,
-    "tabOrder": 1300
+    "y": 378,
+    "z": 4000,
+    "height": 264,
+    "width": 1232,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "lineChart",
@@ -28,6 +28,7 @@
               },
               "queryRef": "dim_fecha.fecha",
               "nativeQueryRef": "fecha",
+              "displayName": "Mes",
               "active": true
             }
           ]
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "_Medidas.Tasa de referencia",
-              "nativeQueryRef": "Tasa de referencia"
+              "nativeQueryRef": "Tasa de referencia",
+              "displayName": "Tasa de referencia"
             },
             {
               "field": {
@@ -60,7 +62,8 @@
                 }
               },
               "queryRef": "_Medidas.Inflación 12 meses",
-              "nativeQueryRef": "Inflación 12 meses"
+              "nativeQueryRef": "Inflación 12 meses",
+              "displayName": "Inflación 12 meses"
             }
           ]
         }
@@ -143,6 +146,13 @@
                   "Value": "9D"
                 }
               }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
             }
           }
         }
@@ -185,7 +195,63 @@
           }
         }
       ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#0b0b0b'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Tasa de referencia"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#eb6834'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Inflación 12 meses"
+          }
+        }
+      ],
       "lineStyles": [
+        {
+          "properties": {
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "lineChartType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'linear'"
+                }
+              }
+            }
+          }
+        },
         {
           "properties": {
             "strokeWidth": {
@@ -194,14 +260,24 @@
                   "Value": "2L"
                 }
               }
-            },
-            "showMarker": {
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Tasa de referencia"
+          }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "2L"
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "_Medidas.Inflación 12 meses"
           }
         }
       ]
@@ -297,7 +373,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -305,6 +381,33 @@
               "expr": {
                 "Literal": {
                   "Value": "'Segoe UI Semibold'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Canvas'"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'tt_macro'"
                 }
               }
             }

@@ -4,10 +4,10 @@
   "position": {
     "x": 24,
     "y": 690,
-    "z": 1100,
-    "height": 24,
-    "width": 1232,
-    "tabOrder": 1100
+    "z": 12000,
+    "height": 20,
+    "width": 900,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Fuente: SBS, boletín estadístico de Banca Múltiple (B-2334, B-2369, B-230803, B-220512) y BCRPData. Montos en soles corrientes. Elaboración propia: github.com/MartinZapanaBerrospi/sbs-credit-risk-analytics",
+                    "value": "Fuente: SBS (boletín de Banca Múltiple) y BCRP · Corte: julio de 2026 · Elaboración propia",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "8pt",

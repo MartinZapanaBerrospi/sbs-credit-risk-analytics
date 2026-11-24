@@ -16,7 +16,7 @@ table _Medidas
 		lineageTag: 79cc7a97-5c45-5c80-afed-c71cb0059358
 
 	/// Créditos vencidos y en cobranza judicial, miles de S/.
-	measure 'Atrasados' =
+	measure Atrasados =
 			VAR f = MAX ( dim_fecha[fecha] )
 			RETURN
 			    CALCULATE ( SUM ( fact_cartera[atrasados] ), dim_fecha[fecha] = f )
@@ -33,13 +33,13 @@ table _Medidas
 		lineageTag: d5b5b977-8003-5991-8933-aa5f77070f3e
 
 	/// Atrasados / créditos directos.
-	measure 'Morosidad' = DIVIDE ( [Atrasados], [Créditos directos] )
+	measure Morosidad = DIVIDE ( [Atrasados], [Créditos directos] )
 		formatString: 0.00%
 		displayFolder: 1. Cartera
 		lineageTag: 3bfbeb69-4ee7-5459-b4ff-58679da0e341
 
 	/// Cartera de alto riesgo: (atrasados + refinanciados y reestructurados) / créditos directos.
-	measure 'CAR' = DIVIDE ( [Atrasados] + [Refinanciados y reestructurados], [Créditos directos] )
+	measure CAR = DIVIDE ( [Atrasados] + [Refinanciados y reestructurados], [Créditos directos] )
 		formatString: 0.00%
 		displayFolder: 1. Cartera
 		lineageTag: 44e412f3-4902-5aa2-b771-89b84a13837c
@@ -220,7 +220,7 @@ table _Medidas
 		displayFolder: 5. Macro
 		lineageTag: f9ef2d38-be37-54f8-9bba-f0909f8b34a4
 
-	measure 'Corte' = "Corte: " & FORMAT ( MAX ( dim_fecha[fecha] ), "mmm yyyy" )
+	measure Corte = "Corte: " & FORMAT ( MAX ( dim_fecha[fecha] ), "mmm yyyy" )
 		displayFolder: 6. Etiquetas
 		lineageTag: 965d3593-1bcc-5c0d-a145-9df6610a8405
 
@@ -230,6 +230,234 @@ table _Medidas
 			    CALCULATE ( MAX ( dim_fecha[hito] ), dim_fecha[fecha] = f )
 		displayFolder: 6. Etiquetas
 		lineageTag: 21b78b02-f2e1-5d5c-93b7-aabc2c2b43be
+
+	/// Cambio de la CAR frente al mismo mes del año anterior.
+	measure 'Var. CAR 12 meses (pp)' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			VAR antes = CALCULATE ( [CAR], REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = EOMONTH ( f, -12 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( antes ) && NOT ISBLANK ( [CAR] ), ( [CAR] - antes ) * 100 )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 7. Tablero
+		lineageTag: 2999cd93-d2ca-5e1f-be34-e73db43d92b9
+
+	/// Variación del saldo frente al mismo mes del año anterior.
+	measure 'Var. créditos directos 12 meses' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			VAR antes = CALCULATE ( [Créditos directos], REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = EOMONTH ( f, -12 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( antes ) && NOT ISBLANK ( [Créditos directos] ), DIVIDE ( [Créditos directos], antes ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 7. Tablero
+		lineageTag: bdc5654c-ec7b-55ea-96a5-970bd4b9bb6f
+
+	measure 'Var. morosidad ajustada 12 meses (pp)' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			VAR antes = CALCULATE ( [Morosidad ajustada], REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = EOMONTH ( f, -12 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( antes ) && NOT ISBLANK ( [Morosidad ajustada] ), ( [Morosidad ajustada] - antes ) * 100 )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 7. Tablero
+		lineageTag: ef0af4ce-72f8-5170-9628-ac9ebe5e4eb9
+
+	measure 'Var. castigos 12 meses' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			VAR antes = CALCULATE ( [Castigos 12 meses], REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = EOMONTH ( f, -12 ) )
+			RETURN
+			    IF ( NOT ISBLANK ( antes ) && NOT ISBLANK ( [Castigos 12 meses] ), DIVIDE ( [Castigos 12 meses], antes ) - 1 )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 7. Tablero
+		lineageTag: a61d08dd-ae4b-5e41-a95a-979de6b03073
+
+	measure 'KPI morosidad · comparación' = 
+			VAR v = [Var. morosidad 12 meses (pp)]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( v ),
+			        IF ( v < 0, "▼ ", IF ( v > 0, "▲ ", "= " ) ) & SUBSTITUTE ( FORMAT ( ABS ( v ), "0.00", "en-US" ), ".", "," ) & " pp vs hace 12 meses"
+			    )
+		displayFolder: 7. Tablero
+		lineageTag: f0f4657f-d6ed-5a45-a773-55cae83be36b
+
+	measure 'KPI CAR · comparación' = 
+			VAR v = [Var. CAR 12 meses (pp)]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( v ),
+			        IF ( v < 0, "▼ ", IF ( v > 0, "▲ ", "= " ) ) & SUBSTITUTE ( FORMAT ( ABS ( v ), "0.00", "en-US" ), ".", "," ) & " pp vs hace 12 meses"
+			    )
+		displayFolder: 7. Tablero
+		lineageTag: dc7b7588-6ae9-5fab-98ae-5fcb3e0fae77
+
+	measure 'KPI créditos · comparación' = 
+			VAR v = [Var. créditos directos 12 meses]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( v ),
+			        IF ( v < 0, "▼ ", IF ( v > 0, "▲ ", "= " ) ) & SUBSTITUTE ( FORMAT ( ABS ( v ) * 100, "0.0", "en-US" ), ".", "," ) & " % vs hace 12 meses"
+			    )
+		displayFolder: 7. Tablero
+		lineageTag: 00225686-5dfc-5aed-8aee-b6d7bc245b33
+
+	measure 'KPI morosidad ajustada · comparación' = 
+			VAR v = [Var. morosidad ajustada 12 meses (pp)]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( v ),
+			        IF ( v < 0, "▼ ", IF ( v > 0, "▲ ", "= " ) ) & SUBSTITUTE ( FORMAT ( ABS ( v ), "0.00", "en-US" ), ".", "," ) & " pp vs hace 12 meses"
+			    )
+		displayFolder: 7. Tablero
+		lineageTag: 10e87a38-a363-5a23-816c-e0f8d3752cd6
+
+	measure 'KPI castigos · comparación' = 
+			VAR v = [Var. castigos 12 meses]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( v ),
+			        IF ( v < 0, "▼ ", IF ( v > 0, "▲ ", "= " ) ) & SUBSTITUTE ( FORMAT ( ABS ( v ) * 100, "0.0", "en-US" ), ".", "," ) & " % vs hace 12 meses"
+			    )
+		displayFolder: 7. Tablero
+		lineageTag: 1ac1729a-99a3-5121-805d-a692b6d3e4b0
+
+	/// Verde si baja (mejora), rojo si sube.
+	measure 'Color · var. morosidad' = IF ( [Var. morosidad 12 meses (pp)] > 0, "#c0392b", "#1a7f4b" )
+		displayFolder: 7. Tablero
+		lineageTag: f73e0014-fc8d-5b5a-acf4-a850eed47898
+
+	measure 'Color · var. CAR' = IF ( [Var. CAR 12 meses (pp)] > 0, "#c0392b", "#1a7f4b" )
+		displayFolder: 7. Tablero
+		lineageTag: 7fdcf43a-ab18-511b-b6c1-d31f401ca702
+
+	measure 'Color · var. morosidad ajustada' = IF ( [Var. morosidad ajustada 12 meses (pp)] > 0, "#c0392b", "#1a7f4b" )
+		displayFolder: 7. Tablero
+		lineageTag: ae5910f9-5ec0-5bbc-965c-768611e65aa7
+
+	/// Franja del gráfico de la página 1.
+	measure 'Etapa · deterioro lento 2015–2019' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			RETURN
+			    IF ( f >= DATE ( 2015, 1, 1 ) && f <= DATE ( 2019, 12, 31 ), 0.07 )
+		formatString: 0%
+		displayFolder: 7. Tablero
+		lineageTag: 12ced66f-5f53-55ab-8498-9adb6a3000cf
+
+	measure 'Etapa · pandemia 2020–2021' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			RETURN
+			    IF ( f >= DATE ( 2020, 1, 1 ) && f <= DATE ( 2021, 12, 31 ), 0.07 )
+		formatString: 0%
+		displayFolder: 7. Tablero
+		lineageTag: 12849793-4b0f-5eed-ac01-00942fcc88ac
+
+	measure 'Etapa · deterioro 2022–may 2024' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			RETURN
+			    IF ( f >= DATE ( 2022, 1, 1 ) && f <= DATE ( 2024, 5, 31 ), 0.07 )
+		formatString: 0%
+		displayFolder: 7. Tablero
+		lineageTag: fcf70518-3f2c-5ddd-8588-bde3e248ca19
+
+	measure 'Etapa · recuperación desde jun 2024' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			RETURN
+			    IF ( f >= DATE ( 2024, 6, 1 ) && f <= DATE ( 2099, 12, 31 ), 0.07 )
+		formatString: 0%
+		displayFolder: 7. Tablero
+		lineageTag: c2e4253f-6ecd-5109-9a10-5ae5071ac628
+
+	measure 'Morosidad de consumo' = CALCULATE ( [Morosidad], dim_tipo_credito[tipo_credito] = "consumo" )
+		formatString: 0.00%
+		displayFolder: 7. Tablero
+		lineageTag: 8788f147-f88e-52a4-93b3-736149041812
+
+	measure 'Morosidad de los demás tipos' = CALCULATE ( [Morosidad], dim_tipo_credito[tipo_credito] <> "consumo" )
+		formatString: 0.00%
+		displayFolder: 7. Tablero
+		lineageTag: cdf5c384-db3f-5414-92e4-aea2f4c35823
+
+	/// Franja del gráfico de la página 2.
+	measure 'Tramo · subida dic 2021–may 2024' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			RETURN
+			    IF ( f >= DATE ( 2021, 12, 31 ) && f <= DATE ( 2024, 5, 31 ), 0.07 )
+		formatString: 0%
+		displayFolder: 7. Tablero
+		lineageTag: 06699d7c-7ee5-5046-a318-bb620f06e812
+
+	/// Res. SBS 2368-2023: nuevos criterios para tipificar créditos empresariales desde octubre de 2024.
+	measure 'Marcador · reclasificación oct 2024' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			RETURN
+			    IF ( f >= DATE ( 2024, 10, 1 ) && f <= DATE ( 2024, 10, 31 ), 0.07 )
+		formatString: 0%
+		displayFolder: 7. Tablero
+		lineageTag: 14c38f95-b8ce-5f05-b7bd-494934758666
+
+	measure 'Tramo · bajada nov 2024–hoy' = 
+			VAR f = MAX ( dim_fecha[fecha] )
+			RETURN
+			    IF ( f >= DATE ( 2024, 11, 1 ) && f <= DATE ( 2099, 12, 31 ), 0.07 )
+		formatString: 0%
+		displayFolder: 7. Tablero
+		lineageTag: 966cc356-099d-590d-8a78-a6fa64159ec2
+
+	/// Atrasados del tipo de crédito / créditos directos de todos los tipos.
+	measure 'Atrasados sobre la cartera total' = DIVIDE ( [Atrasados], CALCULATE ( [Créditos directos], REMOVEFILTERS ( dim_tipo_credito ) ) )
+		formatString: 0.00%
+		displayFolder: 7. Tablero
+		lineageTag: 0858477d-3695-542d-b39d-3d3a371ce54a
+
+	/// Aporte de cada tipo al cambio de la morosidad del sistema entre diciembre de 2021 y mayo de 2024.
+	measure 'Aporte a la subida dic 2021–may 2024 (pp)' = 
+			VAR d0 = DATE ( 2021, 12, 31 )
+			VAR d1 = DATE ( 2024, 5, 31 )
+			VAR a0 = CALCULATE ( [Atrasados sobre la cartera total], REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = d0 )
+			VAR a1 = CALCULATE ( [Atrasados sobre la cartera total], REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = d1 )
+			RETURN
+			    IF ( NOT ISBLANK ( a0 ) || NOT ISBLANK ( a1 ), ( a1 - a0 ) * 100 )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 7. Tablero
+		lineageTag: 23ac0069-e3b7-5f55-934c-bbca8722788e
+
+	/// Empieza en octubre de 2024 para no mezclar la reclasificación de créditos empresariales.
+	measure 'Aporte a la bajada oct 2024–último mes (pp)' = 
+			VAR d0 = DATE ( 2024, 10, 31 )
+			VAR d1 = CALCULATE ( MAX ( fact_cartera[fecha] ), REMOVEFILTERS () )
+			VAR a0 = CALCULATE ( [Atrasados sobre la cartera total], REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = d0 )
+			VAR a1 = CALCULATE ( [Atrasados sobre la cartera total], REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = d1 )
+			RETURN
+			    IF ( NOT ISBLANK ( a0 ) || NOT ISBLANK ( a1 ), ( a1 - a0 ) * 100 )
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 7. Tablero
+		lineageTag: 9892aafc-2f00-57ac-9a8c-345de9d6ade5
+
+	measure 'Color · aporte a la subida' = IF ( SELECTEDVALUE ( dim_tipo_credito[tipo_credito] ) = "consumo", "#eb6834", "#b9b8b3" )
+		displayFolder: 7. Tablero
+		lineageTag: c334ab4f-8dbe-5540-8edf-4f82b579e019
+
+	measure 'Color · aporte a la bajada' = IF ( [Aporte a la bajada oct 2024–último mes (pp)] < 0, "#1a7f4b", "#b9b8b3" )
+		displayFolder: 7. Tablero
+		lineageTag: f552156d-7480-5931-acfb-73536c6b95f9
+
+	/// Scotiabank en color: aporta más atrasados de lo que pesa.
+	measure 'Color · banco' = IF ( SELECTEDVALUE ( dim_entidad[entidad_id] ) = "SCOTIABANK", "#eb6834", "#b9b8b3" )
+		displayFolder: 7. Tablero
+		lineageTag: 3348e57c-b44a-59cd-b4ce-909c555d8b9e
+
+	/// Rojo si el banco aporta a los atrasados más de 1 pp por encima de su peso en la cartera.
+	measure 'Color · aporte frente a peso' = IF ( [Aporte a los atrasados del sistema] - [Participación en el sistema] > 0.01, "#c0392b", "#0b0b0b" )
+		displayFolder: 7. Tablero
+		lineageTag: 7810225c-b0a4-5dbd-9aa2-a26f6fc7f58b
+
+	/// Diferencia entre la morosidad ajustada por castigos de 12 meses y la publicada.
+	measure 'Mora oculta por castigos' = VAR a = [Morosidad ajustada] RETURN IF ( NOT ISBLANK ( [Morosidad] ), IF ( ISBLANK ( a ), 0, a - [Morosidad] ) )
+		formatString: 0.00%
+		displayFolder: 7. Tablero
+		lineageTag: 79da7d58-b93d-58e9-9ebe-abb3e33fb049
+
+	measure 'Mes' = FORMAT ( MAX ( dim_fecha[fecha] ), "mmm yyyy" )
+		displayFolder: 7. Tablero
+		lineageTag: 1925af2e-c8db-5fe5-89f7-81c1fea620df
 
 	column Columna
 		dataType: string
@@ -244,3 +472,4 @@ table _Medidas
 		source = ROW ( "Columna", BLANK () )
 
 	annotation PBI_Id = a93a5d81cb085d97b339c84661035ca5
+

@@ -4,8 +4,8 @@ table fact_cartera
 
 	column fecha
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
 		lineageTag: bcade7cf-eb56-52cc-8249-9d1643c5791c
 		summarizeBy: none
 		sourceColumn: fecha
@@ -79,3 +79,4 @@ table fact_cartera
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

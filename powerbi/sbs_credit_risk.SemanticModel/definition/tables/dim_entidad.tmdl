@@ -66,6 +66,42 @@ table dim_entidad
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Los seis bancos con más créditos directos en el último mes; los demás van como "Otros".
+	column banco_grupo =
+			VAR ultimo = MAX ( dim_fecha[fecha] )
+			VAR rango =
+			    RANKX (
+			        ALL ( dim_entidad ),
+			        CALCULATE ( SUM ( fact_cartera[directos] ), REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = ultimo ),
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			RETURN
+			    IF ( rango <= 6, dim_entidad[entidad], "Otros" )
+		dataType: string
+		lineageTag: ec80ef3b-d160-54b2-a6d3-cbda73babcf6
+		summarizeBy: none
+		sortByColumn: banco_grupo_orden
+
+	column banco_grupo_orden =
+			VAR ultimo = MAX ( dim_fecha[fecha] )
+			VAR rango =
+			    RANKX (
+			        ALL ( dim_entidad ),
+			        CALCULATE ( SUM ( fact_cartera[directos] ), REMOVEFILTERS ( dim_fecha ), dim_fecha[fecha] = ultimo ),
+			        ,
+			        DESC,
+			        DENSE
+			    )
+			RETURN
+			    IF ( rango <= 6, rango, 99 )
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: be873f76-1024-5827-a322-9fb133c8004d
+		summarizeBy: none
+
 	partition dim_entidad = m
 		mode: import
 		source =
@@ -77,3 +113,4 @@ table dim_entidad
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

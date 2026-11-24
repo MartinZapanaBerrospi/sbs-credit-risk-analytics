@@ -4,8 +4,8 @@ table fact_castigos
 
 	column fecha
 		dataType: dateTime
-		formatString: yyyy-mm-dd
 		isHidden
+		formatString: yyyy-mm-dd
 		lineageTag: 10cb913f-bd95-52e4-b39b-41b0f2accaf4
 		summarizeBy: none
 		sourceColumn: fecha
@@ -52,3 +52,4 @@ table fact_castigos
 				    Tipos
 
 	annotation PBI_ResultType = Table
+

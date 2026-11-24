@@ -23,21 +23,26 @@ powerbi/
 │       ├── model.tmdl                      # Cultura, opciones y orden de consultas
 │       ├── expressions.tmdl                # Parámetro RutaDatos
 │       ├── relationships.tmdl              # 14 relaciones
-│       └── tables/                         # 3 dimensiones, 6 hechos y _Medidas (28 medidas DAX)
+│       └── tables/                         # 3 dimensiones, 6 hechos y _Medidas (58 medidas DAX)
 └── sbs_credit_risk.Report/
-    ├── definition/pages/                   # 6 páginas, un visual por carpeta
+    ├── definition/pages/                   # 11 páginas (4 visibles), un visual por carpeta
     └── StaticResources/RegisteredResources/SBS_Risk.json   # Tema: paleta y tipografía
 ```
 
 ## Páginas
 
-| Página | Pregunta |
+El informe se genera con `python tools/build_report.py` (y las medidas de presentación con
+`python tools/medidas_tablero.py`); no se edita a mano en Desktop.
+
+| Página | Conclusión que muestra |
 |---|---|
-| 1. Sistema | ¿Cómo evolucionaron la morosidad y la CAR entre 2015 y 2026? |
-| 2. Tipos de crédito | ¿Qué tipos de crédito explican los cambios? |
-| 3. Bancos | ¿Qué bancos se desvían del sistema, y cuánto pesan? (con segmentadores de mes y tipo) |
-| 4. Mora oculta | ¿Cuánto deterioro dejan de mostrar los castigos? |
-| 5. Contexto macro | ¿Cómo se mueve la morosidad frente a la tasa de referencia y la inflación? |
-| 6. Notas | Definiciones, fuentes, rupturas de serie y validaciones |
+| 1. Sistema | La morosidad bajó a 2,85 %, su nivel más bajo desde 2016 (cuatro etapas sombreadas) |
+| 2. Tipos de crédito | Consumo explicó el deterioro; la recuperación alcanzó a 6 de 7 tipos |
+| 3. Bancos | Cuatro bancos tienen el 82 % de la cartera; Scotiabank aporta más mora de la que pesa |
+| 4. Mora oculta | Con castigos, la morosidad real es 4,57 %, no 2,85 % |
+| Contexto macro *(oculta)* | La morosidad sigue a la tasa y a la inflación con 12 a 18 meses de rezago |
+| Sobre los datos *(oculta)* | Fuente, fecha de corte y tres advertencias; se abre con el botón ⓘ |
+| Detalle de bancos *(oculta)* | Drill-through desde la tabla de la página 3 |
+| Tooltip · mes, tipo, castigos, correlaciones | Detalle al pasar el cursor sobre los gráficos |
 
 Las decisiones del modelo y de las medidas están en [docs/04_modelado.md](../docs/04_modelado.md).

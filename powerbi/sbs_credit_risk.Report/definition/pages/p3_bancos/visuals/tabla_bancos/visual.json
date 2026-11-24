@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "tabla_bancos",
   "position": {
-    "x": 600,
-    "y": 84,
-    "z": 1500,
-    "height": 596,
-    "width": 656,
-    "tabOrder": 1500
+    "x": 752,
+    "y": 128,
+    "z": 6000,
+    "height": 372,
+    "width": 504,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
@@ -23,11 +23,11 @@
                       "Entity": "dim_entidad"
                     }
                   },
-                  "Property": "entidad"
+                  "Property": "banco_grupo"
                 }
               },
-              "queryRef": "dim_entidad.entidad",
-              "nativeQueryRef": "entidad",
+              "queryRef": "dim_entidad.banco_grupo",
+              "nativeQueryRef": "banco_grupo",
               "displayName": "Banco"
             },
             {
@@ -43,7 +43,22 @@
               },
               "queryRef": "_Medidas.Participación en el sistema",
               "nativeQueryRef": "Participación en el sistema",
-              "displayName": "Participación"
+              "displayName": "Peso en la cartera"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Aporte a los atrasados del sistema"
+                }
+              },
+              "queryRef": "_Medidas.Aporte a los atrasados del sistema",
+              "nativeQueryRef": "Aporte a los atrasados del sistema",
+              "displayName": "Aporte a la mora"
             },
             {
               "field": {
@@ -73,36 +88,6 @@
               "queryRef": "_Medidas.Brecha vs. sistema (pp)",
               "nativeQueryRef": "Brecha vs. sistema (pp)",
               "displayName": "Brecha (pp)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Aporte a los atrasados del sistema"
-                }
-              },
-              "queryRef": "_Medidas.Aporte a los atrasados del sistema",
-              "nativeQueryRef": "Aporte a los atrasados del sistema",
-              "displayName": "Aporte a atrasados"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Mora > 90 días"
-                }
-              },
-              "queryRef": "_Medidas.Mora > 90 días",
-              "nativeQueryRef": "Mora > 90 días",
-              "displayName": "Mora > 90 d"
             }
           ]
         }
@@ -111,16 +96,16 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Medidas"
+                    "Entity": "dim_entidad"
                   }
                 },
-                "Property": "Aporte a los atrasados del sistema"
+                "Property": "banco_grupo"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -132,14 +117,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "10D"
                 }
               }
             },
@@ -148,9 +126,16 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0b0b0b'"
+                      "Value": "'#52514e'"
                     }
                   }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -166,7 +151,44 @@
                   "Value": "10D"
                 }
               }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Color · aporte frente a peso"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Medidas.Aporte a los atrasados del sistema"
           }
         }
       ],
@@ -179,7 +201,86 @@
                   "Value": "true"
                 }
               }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
             }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "120D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_entidad.banco_grupo"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Participación en el sistema"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "84D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Aporte a los atrasados del sistema"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "80D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Morosidad"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "76D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Brecha vs. sistema (pp)"
           }
         }
       ]
@@ -250,7 +351,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bancos por su aporte a los atrasados del sistema'"
+                  "Value": "'Seis mayores bancos y el resto (clic derecho → Obtener detalles)'"
                 }
               }
             },
@@ -275,7 +376,7 @@
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },

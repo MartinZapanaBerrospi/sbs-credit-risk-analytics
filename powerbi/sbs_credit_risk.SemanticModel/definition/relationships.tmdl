@@ -53,3 +53,4 @@ relationship 49f37cbd-7542-5065-ae74-b995bc4a66e5
 relationship 059f44a1-6679-5a69-ae3b-81cd6e78cbf1
 	fromColumn: fact_macro.fecha
 	toColumn: dim_fecha.fecha
+

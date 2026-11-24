@@ -1,8 +1,8 @@
 model Model
 	culture: es-PE
 	defaultPowerBIDataSourceVersion: powerBI_V3
-	sourceQueryCulture: en-US
 	discourageImplicitMeasures
+	sourceQueryCulture: en-US
 	dataAccessOptions
 		legacyRedirects
 		returnErrorValuesAsNull
@@ -23,8 +23,6 @@ ref table fact_morosidad_dias
 ref table fact_sistema_publicado
 ref table fact_macro
 ref table _Medidas
-
-ref expression RutaDatos
 
 ref cultureInfo es-PE
 
