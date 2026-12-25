@@ -397,7 +397,7 @@ p1 = {"name": "p1_sistema", "displayName": "1. Sistema", "visuals": [
     *kpi("kpi_car", 336, 296, "CAR", "Cartera de alto riesgo (CAR)", "KPI CAR · comparación", "Color · var. CAR"),
     *kpi("kpi_saldo", 648, 296, "Créditos directos (S/ miles de millones)", "Créditos directos (S/ miles de millones)",
          "KPI créditos · comparación"),
-    *kpi("kpi_ajustada", 960, 296, "Morosidad ajustada", "Morosidad con castigos (página 4)",
+    *kpi("kpi_ajustada", 960, 296, "Morosidad ajustada", "Morosidad con castigos",
          "KPI morosidad ajustada · comparación", "Color · var. morosidad ajustada"),
     banded_chart("linea_etapas", 24, 212, 1232, 432, "Morosidad y cartera de alto riesgo (CAR), mensual", P1_BANDS, {
         "Morosidad": ("Morosidad", BLUE, 3),
