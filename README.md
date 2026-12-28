@@ -132,3 +132,9 @@ Datos: [SBS, boletín estadístico de Banca Múltiple](https://www.sbs.gob.pe/ap
 y [BCRPData](https://estadisticas.bcrp.gob.pe/estadisticas/series/). Son información pública
 de ambas instituciones y cada visual del tablero cita su fuente. Código bajo licencia
 [MIT](LICENSE).
+
+## Autor
+
+**Martín Zapana Berrospi** — Estudiante de Ingeniería de Sistemas y Bachiller en Ciencias con mención en Matemática, Universidad Nacional de Ingeniería (UNI).
+
+[Portafolio](https://www.martinzapana.com) · [LinkedIn](https://www.linkedin.com/in/martin-eduardo-zapana-berrospi/) · [GitHub](https://github.com/MartinZapanaBerrospi)
